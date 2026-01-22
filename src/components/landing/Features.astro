@@ -1,0 +1,185 @@
+---
+import { siteData } from '../../data/siteData.js';
+import Card from '../ui/Card.astro';
+
+// Iconos SVG para cada característica
+const iconos = {
+  sync: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />`,
+  dashboard: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />`,
+  empresas: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />`,
+  facturacion: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />`,
+  seguridad: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />`,
+  soporte: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />`
+};
+---
+
+<section id="caracteristicas" class="relative py-32">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header de sección -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-6">
+        Características
+      </span>
+      <h2 class="text-4xl sm:text-5xl font-bold text-white mb-6" style="font-family: var(--font-display);">
+        Todo lo que necesitas
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400"> en un solo lugar</span>
+      </h2>
+      <p class="text-lg text-slate-400">
+        SIRE VIP está diseñado para simplificar tu gestión contable con herramientas potentes y fáciles de usar.
+      </p>
+    </div>
+
+    <!-- Grid de características -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {siteData.features.map((feature, index) => (
+        <div 
+          class="group"
+          style={`animation: fadeUp 0.6s ease-out ${0.1 * index}s forwards; opacity: 0;`}
+        >
+          <Card variant="glass" padding="lg" class="h-full">
+            {/* Icono */}
+            <div class="relative mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center border border-blue-500/20 group-hover:border-blue-500/40 transition-colors">
+                <svg 
+                  class="w-7 h-7 text-blue-400 group-hover:text-cyan-400 transition-colors" 
+                  fill="none" 
+                  viewBox="0 0 24 24" 
+                  stroke="currentColor"
+                  set:html={iconos[feature.icono as keyof typeof iconos]}
+                />
+              </div>
+              {/* Glow effect */}
+              <div class="absolute -inset-2 bg-blue-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10"></div>
+            </div>
+
+            {/* Contenido */}
+            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-blue-100 transition-colors" style="font-family: var(--font-display);">
+              {feature.titulo}
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              {feature.descripcion}
+            </p>
+          </Card>
+        </div>
+      ))}
+    </div>
+
+    <!-- Sección adicional: Tecnología -->
+    <div class="mt-24 relative">
+      <div class="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-cyan-500/5 to-blue-500/5 rounded-3xl"></div>
+      
+      <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-12 items-center p-8 lg:p-12 rounded-3xl border border-slate-800/50">
+        
+        <!-- Texto -->
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-4">
+            Tecnología Robusta
+          </span>
+          <h3 class="text-3xl font-bold text-white mb-4" style="font-family: var(--font-display);">
+            Infraestructura de nivel empresarial
+          </h3>
+          <p class="text-slate-400 mb-6 leading-relaxed">
+            SIRE VIP utiliza tecnología de última generación para garantizar que tu información esté siempre disponible y segura.
+          </p>
+          
+          <ul class="space-y-4">
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <span class="text-slate-300">Base de datos distribuida (CockroachDB)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <span class="text-slate-300">APIs seguras para sincronización</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <span class="text-slate-300">Facturación cíclica automatizada</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <span class="text-slate-300">Encriptación de extremo a extremo</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Visual / Ilustración -->
+        <div class="relative">
+          <div class="absolute -inset-4 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-2xl blur-2xl"></div>
+          <div class="relative bg-slate-900/80 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-6">
+            {/* Server illustration */}
+            <div class="grid grid-cols-3 gap-4">
+              <div class="col-span-3 flex items-center justify-between p-4 bg-slate-800/50 rounded-xl border border-slate-700/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm font-medium text-white">CockroachDB</div>
+                    <div class="text-xs text-slate-500">Base de datos</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-xs text-emerald-400">Activo</span>
+                </div>
+              </div>
+              
+              <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700/30 text-center">
+                <svg class="w-8 h-8 text-cyan-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <div class="text-xs text-slate-400">API REST</div>
+              </div>
+              
+              <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700/30 text-center">
+                <svg class="w-8 h-8 text-amber-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <div class="text-xs text-slate-400">SSL/TLS</div>
+              </div>
+              
+              <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700/30 text-center">
+                <svg class="w-8 h-8 text-emerald-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <div class="text-xs text-slate-400">Seguro</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

@@ -1,0 +1,222 @@
+---
+import { siteData } from '../../data/siteData.js';
+import Button from '../ui/Button.astro';
+---
+
+<section id="sincronizacion" class="relative py-32 overflow-hidden">
+  <!-- Fondo decorativo -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header de sección -->
+    <div class="text-center max-w-3xl mx-auto mb-20">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm font-medium mb-6">
+        Sincronización con SUNAT
+      </span>
+      <h2 class="text-4xl sm:text-5xl font-bold text-white mb-6" style="font-family: var(--font-display);">
+        {siteData.sincronizacion.titulo}
+      </h2>
+      <p class="text-lg text-slate-400">
+        {siteData.sincronizacion.descripcion}
+      </p>
+    </div>
+
+    <!-- Timeline de pasos -->
+    <div class="relative">
+      {/* Línea conectora */}
+      <div class="hidden lg:block absolute top-24 left-1/2 -translate-x-1/2 w-2/3 h-0.5 bg-gradient-to-r from-transparent via-blue-500/30 to-transparent"></div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+        {siteData.sincronizacion.pasos.map((paso, index) => (
+          <div 
+            class="relative group"
+            style={`animation: fadeUp 0.6s ease-out ${0.2 * index}s forwards; opacity: 0;`}
+          >
+            {/* Conector móvil */}
+            {index < siteData.sincronizacion.pasos.length - 1 && (
+              <div class="lg:hidden absolute left-8 top-20 w-0.5 h-full bg-gradient-to-b from-blue-500/30 to-transparent"></div>
+            )}
+            
+            <div class="relative bg-slate-900/60 backdrop-blur-sm rounded-2xl border border-slate-800/50 p-8 hover:border-blue-500/30 transition-all duration-300 hover:-translate-y-1">
+              
+              {/* Número del paso */}
+              <div class="absolute -top-5 left-8 lg:left-1/2 lg:-translate-x-1/2">
+                <div class="relative">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-500/30">
+                    {paso.numero}
+                  </div>
+                  <div class="absolute -inset-1 bg-blue-500/20 rounded-xl blur-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+              </div>
+
+              {/* Contenido */}
+              <div class="pt-6 text-center">
+                <h3 class="text-xl font-bold text-white mb-3" style="font-family: var(--font-display);">
+                  {paso.titulo}
+                </h3>
+                <p class="text-slate-400">
+                  {paso.descripcion}
+                </p>
+              </div>
+
+              {/* Icono decorativo según el paso */}
+              <div class="mt-6 flex justify-center">
+                {paso.numero === 1 && (
+                  <div class="w-16 h-16 rounded-2xl bg-slate-800/50 flex items-center justify-center group-hover:bg-blue-500/10 transition-colors">
+                    <svg class="w-8 h-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </div>
+                )}
+                {paso.numero === 2 && (
+                  <div class="w-16 h-16 rounded-2xl bg-slate-800/50 flex items-center justify-center group-hover:bg-cyan-500/10 transition-colors">
+                    <svg class="w-8 h-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                  </div>
+                )}
+                {paso.numero === 3 && (
+                  <div class="w-16 h-16 rounded-2xl bg-slate-800/50 flex items-center justify-center group-hover:bg-emerald-500/10 transition-colors">
+                    <svg class="w-8 h-8 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Sección adicional: Clave SOL -->
+    <div class="mt-24">
+      <div class="relative bg-gradient-to-r from-slate-900/80 via-blue-950/30 to-slate-900/80 rounded-3xl border border-slate-800/50 overflow-hidden">
+        {/* Efecto de gradiente */}
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-cyan-500/5"></div>
+        
+        <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-12 p-8 lg:p-12 items-center">
+          
+          {/* Ilustración de la Clave SOL */}
+          <div class="order-2 lg:order-1">
+            <div class="relative max-w-sm mx-auto">
+              {/* Tarjeta de credenciales */}
+              <div class="relative bg-slate-800/80 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-6 shadow-2xl">
+                <div class="flex items-center gap-3 mb-6">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white">Clave SOL</div>
+                    <div class="text-xs text-slate-500">Conexión segura con SUNAT</div>
+                  </div>
+                </div>
+                
+                {/* Campos simulados */}
+                <div class="space-y-4">
+                  <div>
+                    <label class="text-xs text-slate-500 mb-1 block">RUC</label>
+                    <div class="h-10 bg-slate-900/50 rounded-lg border border-slate-700/50 flex items-center px-3">
+                      <span class="text-sm text-slate-400">20XXXXXXXXX</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="text-xs text-slate-500 mb-1 block">Usuario SOL</label>
+                    <div class="h-10 bg-slate-900/50 rounded-lg border border-slate-700/50 flex items-center px-3">
+                      <span class="text-sm text-slate-400">USUARIO</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="text-xs text-slate-500 mb-1 block">Clave SOL</label>
+                    <div class="h-10 bg-slate-900/50 rounded-lg border border-slate-700/50 flex items-center px-3">
+                      <span class="text-sm text-slate-400">••••••••</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Indicador de seguridad */}
+                <div class="mt-6 flex items-center gap-2 p-3 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
+                  <svg class="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                  <span class="text-sm text-emerald-400">Conexión encriptada</span>
+                </div>
+              </div>
+              
+              {/* Elementos decorativos */}
+              <div class="absolute -top-4 -right-4 w-8 h-8 bg-blue-500/20 rounded-full blur-lg"></div>
+              <div class="absolute -bottom-4 -left-4 w-12 h-12 bg-cyan-500/20 rounded-full blur-lg"></div>
+            </div>
+          </div>
+
+          {/* Contenido */}
+          <div class="order-1 lg:order-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium mb-4">
+              Seguridad Garantizada
+            </span>
+            <h3 class="text-3xl font-bold text-white mb-4" style="font-family: var(--font-display);">
+              Tu Clave SOL protegida
+            </h3>
+            <p class="text-slate-400 mb-6 leading-relaxed">
+              Utilizamos tu Clave SOL únicamente para sincronizar información con SUNAT. 
+              Tus credenciales se almacenan de forma encriptada y nunca son compartidas.
+            </p>
+            
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-slate-300">Encriptación AES-256 para todas las credenciales</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-slate-300">Conexión directa con SUNAT, sin intermediarios</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-slate-300">Sincronización automática y programable</span>
+              </li>
+            </ul>
+
+            <Button href="/registro?plan=demo" variant="primary">
+              Comenzar Prueba Gratuita
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
